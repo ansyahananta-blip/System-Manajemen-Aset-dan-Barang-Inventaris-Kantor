@@ -1,247 +1,219 @@
 # 2. Flowchart Sistem Berdasarkan ERD Lengkap
 
-## Flowchart Sistem Manajemen Aset Kantor (Classic Style)
+## Flowchart Sistem Manajemen Aset Kantor (Versi Sedang)
 
 ```mermaid
-%%{init: {'flowchart': {'curve': 'linear'}, 'theme': 'default'}}%%
+%%{init: {'flowchart': {'curve': 'linear', 'htmlLabels': true}, 'theme': 'default'}}%%
 flowchart TD
-    Start([START: Sistem Manajemen Aset Kantor])
-    
-    Start --> Auth["🔐 Login Pengguna<br/>Cek Kredensial di Tabel PENGGUNA"]
-    Auth --> AuthCheck{Login<br/>Berhasil?}
+    Start([START]) --> Auth["🔐 Login"]
+    Auth --> AuthCheck{Berhasil?}
     AuthCheck -->|Tidak| Auth
-    AuthCheck -->|Ya| Dashboard["📊 Dashboard Utama<br/>Tampilkan Menu Sesuai Role"]
+    AuthCheck -->|Ya| Dashboard["📊 Dashboard"]
     
-    Dashboard --> MainMenu{"Pilih Menu<br/>Utama"}
+    Dashboard --> MainMenu{"Menu<br/>Utama"}
     
-    MainMenu -->|1| DataMgmt["📋 Manajemen Data<br/>Master"]
-    MainMenu -->|2| LoanMgmt["🔄 Manajemen<br/>Peminjaman"]
-    MainMenu -->|3| Report["📈 Laporan &<br/>Analisis"]
-    MainMenu -->|4| Settings["⚙️ Pengaturan<br/>Sistem"]
+    MainMenu -->|1| DataMgmt["📋 Data Master"]
+    MainMenu -->|2| LoanMgmt["🔄 Peminjaman"]
+    MainMenu -->|3| Report["📈 Laporan"]
+    MainMenu -->|4| Settings["⚙️ Setting"]
     
-    %% ===== DATA MANAGEMENT FLOW =====
-    DataMgmt --> DataChoice{"Pilih Data<br/>Master"}
+    %% DATA MANAGEMENT
+    DataMgmt --> DChoice{"Pilih<br/>Data"}
+    DChoice -->|Pegawai| D1["👤 PEGAWAI<br/>CRUD"]
+    DChoice -->|Aset| D2["🏢 ASET<br/>CRUD"]
+    DChoice -->|Barang| D3["📦 BARANG<br/>CRUD"]
+    DChoice -->|Kategori| D4["🏷️ KATEGORI<br/>CRUD"]
+    DChoice -->|Lokasi| D5["📍 LOKASI<br/>CRUD"]
+    DChoice -->|Kondisi| D6["✅ KONDISI<br/>CRUD"]
     
-    DataChoice -->|Pegawai| DM1["👤 Kelola PEGAWAI<br/>CRUD: id_pegawai, nama, nip, bagian, email, dll"]
-    DataChoice -->|Aset| DM2["🏢 Kelola ASET<br/>CRUD: id_aset, kode_aset, kategori, harga, kondisi"]
-    DataChoice -->|Barang| DM3["📦 Kelola BARANG<br/>CRUD: id_barang, kode_barang, stok, harga_satuan"]
-    DataChoice -->|Kategori| DM4["🏷️ Kelola KATEGORI<br/>CRUD: id_kategori, nama_kategori, deskripsi"]
-    DataChoice -->|Lokasi| DM5["📍 Kelola LOKASI<br/>CRUD: id_lokasi, nama_lokasi, lantai, ruangan"]
-    DataChoice -->|Kondisi| DM6["✅ Kelola KONDISI_ASET<br/>CRUD: id_kondisi, nama_kondisi, poin_kondisi"]
+    D1 --> V1{Valid?}
+    D2 --> V2{Valid?}
+    D3 --> V3{Valid?}
+    D4 --> V4{Valid?}
+    D5 --> V5{Valid?}
+    D6 --> V6{Valid?}
     
-    DM1 --> Validate1{"Data Valid?"}
-    DM2 --> Validate2{"Data Valid?"}
-    DM3 --> Validate3{"Data Valid?"}
-    DM4 --> Validate4{"Data Valid?"}
-    DM5 --> Validate5{"Data Valid?"}
-    DM6 --> Validate6{"Data Valid?"}
+    V1 -->|Ya| S1["💾 Simpan"]
+    V1 -->|Tidak| E1["❌ Error"]
+    V2 -->|Ya| S2["💾 Simpan"]
+    V2 -->|Tidak| E2["❌ Error"]
+    V3 -->|Ya| S3["💾 Simpan"]
+    V3 -->|Tidak| E3["❌ Error"]
+    V4 -->|Ya| S4["💾 Simpan"]
+    V4 -->|Tidak| E4["❌ Error"]
+    V5 -->|Ya| S5["💾 Simpan"]
+    V5 -->|Tidak| E5["❌ Error"]
+    V6 -->|Ya| S6["💾 Simpan"]
+    V6 -->|Tidak| E6["❌ Error"]
     
-    Validate1 -->|Ya| Save1["💾 Simpan ke Database"]
-    Validate1 -->|Tidak| Error1["❌ Tampilkan Error"]
-    Validate2 -->|Ya| Save2["💾 Simpan ke Database"]
-    Validate2 -->|Tidak| Error2["❌ Tampilkan Error"]
-    Validate3 -->|Ya| Save3["💾 Simpan ke Database"]
-    Validate3 -->|Tidak| Error3["❌ Tampilkan Error"]
-    Validate4 -->|Ya| Save4["💾 Simpan ke Database"]
-    Validate4 -->|Tidak| Error4["❌ Tampilkan Error"]
-    Validate5 -->|Ya| Save5["💾 Simpan ke Database"]
-    Validate5 -->|Tidak| Error5["❌ Tampilkan Error"]
-    Validate6 -->|Ya| Save6["💾 Simpan ke Database"]
-    Validate6 -->|Tidak| Error6["❌ Tampilkan Error"]
+    E1 --> DChoice
+    E2 --> DChoice
+    E3 --> DChoice
+    E4 --> DChoice
+    E5 --> DChoice
+    E6 --> DChoice
     
-    Error1 --> DataChoice
-    Error2 --> DataChoice
-    Error3 --> DataChoice
-    Error4 --> DataChoice
-    Error5 --> DataChoice
-    Error6 --> DataChoice
+    S1 --> L1["📝 Log"]
+    S2 --> L2["📝 Log"]
+    S3 --> L3["📝 Log"]
+    S4 --> L4["📝 Log"]
+    S5 --> L5["📝 Log"]
+    S6 --> L6["📝 Log"]
     
-    Save1 --> RecordLog1["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    Save2 --> RecordLog2["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    Save3 --> RecordLog3["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    Save4 --> RecordLog4["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    Save5 --> RecordLog5["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    Save6 --> RecordLog6["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
+    L1 --> DChoice
+    L2 --> DChoice
+    L3 --> DChoice
+    L4 --> DChoice
+    L5 --> DChoice
+    L6 --> DChoice
     
-    RecordLog1 --> DataChoice
-    RecordLog2 --> DataChoice
-    RecordLog3 --> DataChoice
-    RecordLog4 --> DataChoice
-    RecordLog5 --> DataChoice
-    RecordLog6 --> DataChoice
+    %% LOAN MANAGEMENT
+    LoanMgmt --> LChoice{"Pilih<br/>Aksi"}
+    LChoice -->|Ajukan| LA["➕ Ajukan"]
+    LChoice -->|Lihat| LV["👁️ Lihat"]
+    LChoice -->|Kembali| LR["↩️ Kembalikan"]
     
-    %% ===== LOAN MANAGEMENT FLOW =====
-    LoanMgmt --> LoanChoice{"Pilih Aksi<br/>Peminjaman"}
+    LA --> LP["Pilih Pegawai<br/>& Aset"]
+    LP --> LC{Tersedia?}
+    LC -->|Tidak| LR1["❌ Tolak"]
+    LR1 --> LChoice
+    LC -->|Ya| LC1["✅ Buat Record"]
+    LC1 --> LU["🔄 Update Status"]
+    LU --> LL1["📝 Log"]
+    LL1 --> LChoice
     
-    LoanChoice -->|Ajukan| AjukanLoan["➕ Ajukan Peminjaman<br/>Input: PEGAWAI + ASET"]
-    LoanChoice -->|Lihat| ViewLoan["👁️ Lihat Daftar Peminjaman<br/>Filter: Status, Pegawai, Tanggal"]
-    LoanChoice -->|Kembalikan| ReturnLoan["↩️ Proses Pengembalian<br/>Update Status & Kondisi"]
+    LV --> LChoice
     
-    AjukanLoan --> SelectPegawai["Pilih PEGAWAI"]
-    SelectPegawai --> SelectAset["Pilih ASET"]
-    SelectAset --> CheckAvail{"ASET<br/>Tersedia?"}
+    LR --> LI["Input Kondisi"]
+    LI --> LCK{Normal?}
+    LCK -->|Ya| LU2["Update ASET"]
+    LCK -->|Tidak| LM["🔧 Maintenance"]
+    LM --> LU3["Update ASET"]
+    LU2 --> LU4["Update Peminjaman"]
+    LU3 --> LU4
+    LU4 --> LL2["📝 Log"]
+    LL2 --> LChoice
     
-    CheckAvail -->|Tidak| RejectLoan["❌ Tolak Peminjaman<br/>ASET sedang digunakan"]
-    RejectLoan --> LoanChoice
+    %% REPORT
+    Report --> RChoice{"Laporan"}
+    RChoice -->|Aset| R1["📊 Data Aset"]
+    RChoice -->|Barang| R2["📦 Data Barang"]
+    RChoice -->|Peminjaman| R3["🔄 Peminjaman"]
+    RChoice -->|Maintenance| R4["🔧 Maintenance"]
+    RChoice -->|Riwayat| R5["📝 Riwayat"]
+    RChoice -->|Log| R6["📋 Log"]
     
-    CheckAvail -->|Ya| CreatePeminjaman["✅ Buat Record PEMINJAMAN_ASET<br/>- tgl_peminjaman: hari ini<br/>- status: DIPINJAM"]
-    CreatePeminjaman --> UpdateAsetStatus["🔄 Update ASET<br/>status: DIPINJAM"]
-    UpdateAsetStatus --> LogLoan1["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    LogLoan1 --> ConfirmLoan["✅ Konfirmasi Peminjaman<br/>Cetak Bukti"]
-    ConfirmLoan --> LoanChoice
+    R1 --> EX1{"Format?"}
+    R2 --> EX2{"Format?"}
+    R3 --> EX3{"Format?"}
+    R4 --> EX4{"Format?"}
+    R5 --> EX5{"Format?"}
+    R6 --> EX6{"Format?"}
     
-    ViewLoan --> LoanChoice
+    EX1 -->|PDF| D1_P["📄 PDF"]
+    EX1 -->|Excel| D1_E["📊 Excel"]
+    EX2 -->|PDF| D2_P["📄 PDF"]
+    EX2 -->|Excel| D2_E["📊 Excel"]
+    EX3 -->|PDF| D3_P["📄 PDF"]
+    EX3 -->|Excel| D3_E["📊 Excel"]
+    EX4 -->|PDF| D4_P["📄 PDF"]
+    EX4 -->|Excel| D4_E["📊 Excel"]
+    EX5 -->|PDF| D5_P["📄 PDF"]
+    EX5 -->|Excel| D5_E["📊 Excel"]
+    EX6 -->|PDF| D6_P["📄 PDF"]
+    EX6 -->|Excel| D6_E["📊 Excel"]
     
-    ReturnLoan --> InputReturn["Input Tanggal Pengembalian"]
-    InputReturn --> InputCondition["Masukkan Kondisi ASET<br/>Pilih dari KONDISI_ASET"]
-    InputCondition --> ConditionCheck{"Kondisi<br/>Normal?"}
+    D1_P --> DL1["⬇️ Download"]
+    D1_E --> DL1
+    D2_P --> DL2["⬇️ Download"]
+    D2_E --> DL2
+    D3_P --> DL3["⬇️ Download"]
+    D3_E --> DL3
+    D4_P --> DL4["⬇️ Download"]
+    D4_E --> DL4
+    D5_P --> DL5["⬇️ Download"]
+    D5_E --> DL5
+    D6_P --> DL6["⬇️ Download"]
+    D6_E --> DL6
     
-    ConditionCheck -->|Normal| UpdateAsetStatus2["🔄 Update ASET<br/>status: TERSEDIA"]
-    ConditionCheck -->|Rusak/Perbaikan| CreateMaint["🔧 Buat Record MAINTENANCE<br/>- jenis_perbaikan: [deskripsi]<br/>- status: PENDING"]
-    CreateMaint --> UpdateAsetStatus3["🔄 Update ASET<br/>status: MAINTENANCE"]
+    DL1 --> RChoice
+    DL2 --> RChoice
+    DL3 --> RChoice
+    DL4 --> RChoice
+    DL5 --> RChoice
+    DL6 --> RChoice
     
-    UpdateAsetStatus2 --> UpdatePeminjaman["📋 Update PEMINJAMAN_ASET<br/>- tgl_pengembalian: input<br/>- status: DIKEMBALIKAN"]
-    UpdateAsetStatus3 --> UpdatePeminjaman
+    %% SETTINGS
+    Settings --> SChoice{"Pilih"}
+    SChoice -->|User| SU["👥 Kelola User"]
+    SChoice -->|Role| SR["🔐 Kelola Role"]
     
-    UpdatePeminjaman --> LogLoan2["📝 Catat di LOG_AKTIVITAS<br/>& RIWAYAT_PERUBAHAN"]
-    LogLoan2 --> ConfirmReturn["✅ Konfirmasi Pengembalian"]
-    ConfirmReturn --> LoanChoice
+    SU --> SVU{Valid?}
+    SR --> SVR{Valid?}
     
-    %% ===== REPORT FLOW =====
-    Report --> ReportChoice{"Pilih Laporan"}
+    SVU -->|Ya| SSU["💾 Simpan"]
+    SVU -->|Tidak| SEU["❌ Error"]
+    SVR -->|Ya| SSR["💾 Simpan"]
+    SVR -->|Tidak| SER["❌ Error"]
     
-    ReportChoice -->|Aset| Rep1["📊 Laporan DATA ASET<br/>Query: ASET + KATEGORI + LOKASI"]
-    ReportChoice -->|Barang| Rep2["📦 Laporan DATA BARANG<br/>Query: BARANG + KATEGORI"]
-    ReportChoice -->|Peminjaman| Rep3["🔄 Laporan PEMINJAMAN<br/>Query: PEMINJAMAN_ASET + PEGAWAI + ASET"]
-    ReportChoice -->|Maintenance| Rep4["🔧 Laporan MAINTENANCE<br/>Query: MAINTENANCE + ASET"]
-    ReportChoice -->|Riwayat| Rep5["📝 Laporan RIWAYAT_PERUBAHAN<br/>Query: Semua perubahan data"]
-    ReportChoice -->|Log Aktivitas| Rep6["📋 Laporan LOG_AKTIVITAS<br/>Query: Aktivitas PENGGUNA"]
+    SEU --> SChoice
+    SER --> SChoice
+    SSU --> SLU["📝 Log"]
+    SSR --> SLR["📝 Log"]
+    SLU --> SChoice
+    SLR --> SChoice
     
-    Rep1 --> Export1{"Format<br/>Export?"}
-    Rep2 --> Export2{"Format<br/>Export?"}
-    Rep3 --> Export3{"Format<br/>Export?"}
-    Rep4 --> Export4{"Format<br/>Export?"}
-    Rep5 --> Export5{"Format<br/>Export?"}
-    Rep6 --> Export6{"Format<br/>Export?"}
+    %% BACK TO DASHBOARD
+    DChoice -->|Kembali| Dashboard
+    LChoice -->|Kembali| Dashboard
+    RChoice -->|Kembali| Dashboard
+    SChoice -->|Kembali| Dashboard
     
-    Export1 -->|PDF| GenPDF1["📄 Generate PDF"]
-    Export1 -->|Excel| GenExcel1["📊 Generate Excel"]
-    Export2 -->|PDF| GenPDF2["📄 Generate PDF"]
-    Export2 -->|Excel| GenExcel2["📊 Generate Excel"]
-    Export3 -->|PDF| GenPDF3["📄 Generate PDF"]
-    Export3 -->|Excel| GenExcel3["📊 Generate Excel"]
-    Export4 -->|PDF| GenPDF4["📄 Generate PDF"]
-    Export4 -->|Excel| GenExcel4["📊 Generate Excel"]
-    Export5 -->|PDF| GenPDF5["📄 Generate PDF"]
-    Export5 -->|Excel| GenExcel5["📊 Generate Excel"]
-    Export6 -->|PDF| GenPDF6["📄 Generate PDF"]
-    Export6 -->|Excel| GenExcel6["📊 Generate Excel"]
+    Dashboard --> Exit{Keluar?}
+    Exit -->|Tidak| Dashboard
+    Exit -->|Ya| Logout["🔓 Logout"]
+    Logout --> End(["END"])
     
-    GenPDF1 --> Download1["⬇️ Download Laporan"]
-    GenExcel1 --> Download1
-    GenPDF2 --> Download2["⬇️ Download Laporan"]
-    GenExcel2 --> Download2
-    GenPDF3 --> Download3["⬇️ Download Laporan"]
-    GenExcel3 --> Download3
-    GenPDF4 --> Download4["⬇️ Download Laporan"]
-    GenExcel4 --> Download4
-    GenPDF5 --> Download5["⬇️ Download Laporan"]
-    GenExcel5 --> Download5
-    GenPDF6 --> Download6["⬇️ Download Laporan"]
-    GenExcel6 --> Download6
-    
-    Download1 --> ReportChoice
-    Download2 --> ReportChoice
-    Download3 --> ReportChoice
-    Download4 --> ReportChoice
-    Download5 --> ReportChoice
-    Download6 --> ReportChoice
-    
-    %% ===== SETTINGS FLOW =====
-    Settings --> SettChoice{"Pilih Pengaturan"}
-    
-    SettChoice -->|User| ManageUser["👥 Kelola PENGGUNA<br/>CRUD: username, password, role, status"]
-    SettChoice -->|Role| ManageRole["🔐 Kelola Role & Permission<br/>Assign akses ke menu"]
-    
-    ManageUser --> ValidateUser{"Data Valid?"}
-    ManageRole --> ValidateRole{"Data Valid?"}
-    
-    ValidateUser -->|Ya| SaveUser["💾 Simpan ke PENGGUNA"]
-    ValidateUser -->|Tidak| ErrorUser["❌ Tampilkan Error"]
-    ValidateRole -->|Ya| SaveRole["💾 Simpan Permission"]
-    ValidateRole -->|Tidak| ErrorRole["❌ Tampilkan Error"]
-    
-    ErrorUser --> SettChoice
-    ErrorRole --> SettChoice
-    
-    SaveUser --> LogSet1["📝 Catat di LOG_AKTIVITAS"]
-    SaveRole --> LogSet2["📝 Catat di LOG_AKTIVITAS"]
-    
-    LogSet1 --> SettChoice
-    LogSet2 --> SettChoice
-    
-    %% ===== BACK TO DASHBOARD & EXIT =====
-    DataChoice -->|Kembali| Dashboard
-    LoanChoice -->|Kembali| Dashboard
-    ReportChoice -->|Kembali| Dashboard
-    SettChoice -->|Kembali| Dashboard
-    
-    Dashboard --> ExitChoice{"Keluar Sistem?"}
-    ExitChoice -->|Tidak| Dashboard
-    ExitChoice -->|Ya| Logout["🔓 Logout<br/>Update status_pengguna: OFFLINE"]
-    Logout --> End(["END: Berhasil Logout"])
-    
-    style Start fill:#4CAF50,stroke:#2E7D32,stroke-width:3px,color:#fff
-    style End fill:#f44336,stroke:#c62828,stroke-width:3px,color:#fff
+    style Start fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style End fill:#f44336,stroke:#c62828,stroke-width:2px,color:#fff
     style Dashboard fill:#2196F3,stroke:#1565c0,stroke-width:2px,color:#fff
     style Auth fill:#FF9800,stroke:#E65100,stroke-width:2px,color:#fff
-    style MainMenu fill:#9C27B0,stroke:#6A1B9A,stroke-width:2px,color:#fff
     
     style DataMgmt fill:#00BCD4,stroke:#00838f,stroke-width:2px,color:#fff
     style LoanMgmt fill:#00BCD4,stroke:#00838f,stroke-width:2px,color:#fff
     style Report fill:#00BCD4,stroke:#00838f,stroke-width:2px,color:#fff
     style Settings fill:#00BCD4,stroke:#00838f,stroke-width:2px,color:#fff
     
-    style RecordLog1 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style RecordLog2 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style RecordLog3 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style RecordLog4 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style RecordLog5 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style RecordLog6 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    
-    style LogLoan1 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style LogLoan2 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style LogSet1 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
-    style LogSet2 fill:#FFC107,stroke:#F57F17,stroke-width:2px,color:#000
+    style L1 fill:#FFC107,color:#000
+    style L2 fill:#FFC107,color:#000
+    style L3 fill:#FFC107,color:#000
+    style L4 fill:#FFC107,color:#000
+    style L5 fill:#FFC107,color:#000
+    style L6 fill:#FFC107,color:#000
+    style LL1 fill:#FFC107,color:#000
+    style LL2 fill:#FFC107,color:#000
+    style SLU fill:#FFC107,color:#000
+    style SLR fill:#FFC107,color:#000
 ```
 
-## Keterangan Flowchart
+## Keterangan Singkat
 
-### Alur Utama:
-1. **Login** → Validasi kredensial di tabel PENGGUNA
-2. **Dashboard** → Menampilkan 4 menu utama berdasarkan role user
-3. **4 Menu Pilihan:**
-   - 📋 **Manajemen Data** → CRUD untuk 6 tabel master
-   - 🔄 **Manajemen Peminjaman** → Ajukan, lihat, dan kembalikan aset
-   - 📈 **Laporan** → Generate dan export laporan dalam format PDF/Excel
-   - ⚙️ **Pengaturan** → Kelola user dan permission
+### 4 Menu Utama:
+1. **📋 Data Master** - CRUD Pegawai, Aset, Barang, Kategori, Lokasi, Kondisi
+2. **🔄 Peminjaman** - Ajukan, lihat, dan kembalikan aset  
+3. **📈 Laporan** - Export ke PDF/Excel
+4. **⚙️ Setting** - Kelola user dan role
 
-### Fitur Audit Trail:
-- ✅ Setiap perubahan data dicatat di **LOG_AKTIVITAS**
-- ✅ Riwayat perubahan disimpan di **RIWAYAT_PERUBAHAN**
-- ✅ Semua aksi pengguna tertrack untuk keperluan audit
-
-### Relasi Database yang Digunakan:
-- **PEGAWAI ←→ PEMINJAMAN_ASET ←→ ASET** (1:M:1)
-- **KATEGORI ←→ ASET/BARANG** (1:M)
-- **LOKASI ←→ ASET/BARANG** (1:M)
-- **KONDISI_ASET ←→ ASET** (1:M)
-- **ASET ←→ MAINTENANCE** (1:M)
-- **PENGGUNA ←→ LOG_AKTIVITAS** (1:M)
-- **ASET ←→ RIWAYAT_PERUBAHAN** (1:M)
+### Fitur Utama:
+- ✅ Validasi data pada setiap input
+- 📝 Audit log untuk semua aktivitas
+- 🔄 Update status real-time
+- 🔧 Maintenance tracking untuk aset rusak
 
 ---
 
-**Total Proses: 27+**  
-**Validasi Point: 8 (Data Valid Check)**  
-**Log Point: 8 (Catat Aktivitas)**
+**Relasi Database:**
+- PEGAWAI ↔ PEMINJAMAN_ASET ↔ ASET (1:M:1)
+- KATEGORI/LOKASI/KONDISI ↔ ASET/BARANG (1:M)
+- ASET ↔ MAINTENANCE (1:M)
+- PENGGUNA ↔ LOG_AKTIVITAS (1:M)
